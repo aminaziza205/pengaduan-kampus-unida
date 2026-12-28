@@ -1,8 +1,8 @@
-const CACHE_NAME = "pengaduan-unida-v4";
+const CACHE_NAME = "pengaduan-unida-v5";
 const STATIC_ASSETS = [
     "./",
     "./index.html",
-    "./style.css?v=6",
+    "./style.css?v=7",
     "./app.js?v=7",
     "./config.js?v=7",
     "./manifest.json",

@@ -441,8 +441,16 @@ textarea { min-height: 112px; resize: vertical; }
     .about-dev { align-items: flex-start; }
     .filter-group, .filter-group select, .toolbar select { width: 100%; }
 }
+@media (max-width: 520px) {
+    .brand-text small { display: none; }
+    .brand-text strong { font-size: 0.82rem; }
+    .account-box { gap: 6px; }
+    .account-meta strong { max-width: 82px; font-size: 0.74rem; }
+    .account-meta small { font-size: 0.62rem; }
+    .account-avatar { width: 30px; height: 30px; font-size: 0.68rem; }
+    .notif-bell { width: 32px; height: 32px; }
+}
 @media (max-width: 420px) {
-    .account-meta { display: none; }
     .auth-card { padding: 16px 14px 14px; }
     .auth-foot { align-items: flex-start; flex-direction: column; }
     .upload-preview { align-items: flex-start; }
