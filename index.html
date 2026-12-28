@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b4f36">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Pengaduan UNIDA">
+    <meta name="description" content="Portal Pengaduan Gangguan Listrik dan Fasilitas Kampus UNIDA Gontor untuk mahasiswa, dosen, petugas, dan admin.">
+    <title>Pengaduan Fasilitas Kampus | UNIDA Gontor</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./style.css?v=6">
+</head>
+<body>
+    <!-- ================================================================
+         LAYAR AUTENTIKASI (Login & Register)
+         ================================================================ -->
+    <section class="auth-screen" id="authPanel" aria-labelledby="authTitle">
+        <div class="auth-shell">
+            <aside class="auth-brand-panel">
+                <div class="auth-brand-top">
+                    <span class="campus-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M13.2 2.8 5.7 13h5.1l-.5 8.2L18.3 11h-5.1l0-8.2Z" fill="currentColor"/></svg>
+                    </span>
+                    <div>
+                        <strong>UNIDA Gontor</strong>
+                        <span>Universitas Darussalam Gontor</span>
+                    </div>
+                </div>
+
+                <div class="auth-brand-copy">
+                    <p class="eyebrow-light">Pusat Layanan Fasilitas Kampus</p>
+                    <h2>Laporkan gangguan listrik &amp; fasilitas, pantau sampai selesai.</h2>
+                    <p>Satu portal terpadu bagi mahasiswa, dosen, dan admin untuk menjaga kenyamanan ruang belajar di lingkungan kampus.</p>
+                </div>
+
+                <div class="auth-illustration" aria-hidden="true">
+                    <svg viewBox="0 0 520 220" fill="none">
+                        <path d="M28 200h464" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
+                        <path d="M64 200V106l58-30 58 30v94M180 200V62h150v138M330 200V108l56-28 56 28v92" stroke="currentColor" stroke-width="3"/>
+                        <path d="M48 106h160M164 62h182M310 108h104" stroke="currentColor" stroke-width="3"/>
+                        <path d="M225 200v-38a30 30 0 0 1 60 0v38M236 122h18v22h-18zm48 0h18v22h-18zm-48 34h18v22h-18zm48 0h18v22h-18z" stroke="currentColor" stroke-width="2"/>
+                        <path d="m392 24 17 31h-18l9 23-32-37h19l-5-17Z" fill="#e8bd63"/>
+                        <circle cx="409" cy="40" r="30" stroke="#e8bd63" stroke-opacity=".45"/>
+                    </svg>
+                </div>
+
+                <ul class="auth-highlights">
+                    <li><span aria-hidden="true">&#10003;</span> Lampirkan foto bukti kerusakan</li>
+                    <li><span aria-hidden="true">&#10003;</span> Pantau status: Menunggu, Diproses, Selesai</li>
+                    <li><span aria-hidden="true">&#10003;</span> Ditangani langsung oleh petugas kampus</li>
+                </ul>
+
+                <p class="auth-brand-footer">Portal Pengaduan Gangguan Listrik dan Fasilitas Kampus &middot; 2026</p>
+            </aside>
+
+            <div class="auth-card">
+                <div class="auth-card-head">
+                    <span class="auth-badge">Portal Pengaduan</span>
+                    <h1 id="authTitle">Masuk ke portal</h1>
+                    <p id="authDescription">Gunakan akun kampus Anda untuk melapor atau menangani pengaduan.</p>
+                </div>
+
+                <div class="auth-tabs" id="authTabs" role="tablist" aria-label="Mode akses akun">
+                    <button type="button" role="tab" id="loginTab" aria-selected="true" aria-controls="loginForm" data-auth-mode="login">Masuk</button>
+                    <button type="button" role="tab" id="registerTab" aria-selected="false" aria-controls="registerForm" data-auth-mode="register">Daftar</button>
+                </div>
+
+                <form class="auth-form" id="loginForm" novalidate>
+                    <div class="form-field">
+                        <label for="loginEmail">Email</label>
+                        <input id="loginEmail" name="email" type="email" autocomplete="username" placeholder="nama@gmail.com" required>
+                    </div>
+                    <div class="form-field">
+                        <div class="label-row">
+                            <label for="loginPassword">Kata sandi</label>
+                            <button class="link-button" id="forgotPasswordLink" type="button" data-auth-mode="forgot">Lupa kata sandi?</button>
+                        </div>
+                        <div class="password-field">
+                            <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" minlength="8" required>
+                            <button class="password-toggle" type="button" data-password-toggle="loginPassword" aria-controls="loginPassword" aria-pressed="false" aria-label="Tampilkan kata sandi" title="Tampilkan kata sandi">
+                                <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block" type="submit">Masuk <span aria-hidden="true">&rarr;</span></button>
+                </form>
+
+                <form class="auth-form" id="forgotForm" novalidate hidden>
+                    <div class="form-field">
+                        <label for="forgotEmail">Email terdaftar</label>
+                        <input id="forgotEmail" name="email" type="email" autocomplete="email" placeholder="nama@gmail.com" required>
+                    </div>
+                    <button class="btn btn-primary btn-block" type="submit">Kirim tautan reset</button>
+                    <button class="btn btn-secondary btn-block" type="button" data-auth-mode="login">Kembali ke halaman Masuk</button>
+                </form>
+
+                <form class="auth-form" id="resetPasswordForm" novalidate hidden>
+                    <div class="form-field">
+                        <label for="resetNewPassword">Kata sandi baru <span class="label-note">(minimal 8 karakter)</span></label>
+                        <div class="password-field">
+                            <input id="resetNewPassword" name="new_password" type="password" autocomplete="new-password" placeholder="Buat kata sandi baru" minlength="8" required>
+                            <button class="password-toggle" type="button" data-password-toggle="resetNewPassword" aria-controls="resetNewPassword" aria-pressed="false" aria-label="Tampilkan kata sandi" title="Tampilkan kata sandi">
+                                <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="resetConfirmPassword">Konfirmasi kata sandi baru</label>
+                        <div class="password-field">
+                            <input id="resetConfirmPassword" name="confirm_password" type="password" autocomplete="new-password" placeholder="Ulangi kata sandi baru" minlength="8" required>
+                            <button class="password-toggle" type="button" data-password-toggle="resetConfirmPassword" aria-controls="resetConfirmPassword" aria-pressed="false" aria-label="Tampilkan kata sandi" title="Tampilkan kata sandi">
+                                <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block" type="submit">Simpan kata sandi baru</button>
+                    <button class="btn btn-secondary btn-block" id="cancelResetButton" type="button">Batal &amp; kembali ke Masuk</button>
+                </form>
+
+                <form class="auth-form" id="registerForm" novalidate hidden>
+                    <div class="form-field">
+                        <label for="registerName">Nama lengkap</label>
+                        <input id="registerName" name="full_name" type="text" autocomplete="name" placeholder="Nama sesuai identitas" maxlength="120" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="registerEmail">Email Gmail <span class="label-note">(minimal 6 karakter sebelum @)</span></label>
+                        <input id="registerEmail" name="email" type="email" autocomplete="email" placeholder="nama.anda@gmail.com" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="registerRole">Daftar sebagai</label>
+                        <select id="registerRole" name="role" required>
+                            <option value="mahasiswa">Mahasiswa</option>
+                            <option value="dosen">Dosen</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="registerPassword">Kata sandi <span class="label-note">(minimal 8 karakter)</span></label>
+                        <div class="password-field">
+                            <input id="registerPassword" name="password" type="password" autocomplete="new-password" placeholder="Buat kata sandi" minlength="8" required>
+                            <button class="password-toggle" type="button" data-password-toggle="registerPassword" aria-controls="registerPassword" aria-pressed="false" aria-label="Tampilkan kata sandi" title="Tampilkan kata sandi">
+                                <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block" type="submit">Buat akun <span aria-hidden="true">&rarr;</span></button>
+                </form>
+
+                <p class="inline-message" id="authMessage" role="status" aria-live="polite" hidden></p>
+
+                <p class="auth-help"><span aria-hidden="true">i</span> Pendaftaran mandiri hanya untuk <strong>Mahasiswa</strong> dan <strong>Dosen</strong> dengan email Gmail. Dosen memiliki akses yang sama dengan Mahasiswa. Akun <strong>Admin &amp; Petugas</strong> disediakan oleh pengelola kampus.</p>
+
+                <div class="auth-foot">
+                    <button class="link-button" id="openAboutButton" type="button">Tentang aplikasi</button>
+                    <span>Butuh bantuan? Hubungi pengelola kampus.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================
+         APLIKASI (hanya tampil setelah login)
+         ================================================================ -->
+    <div class="app-shell" id="appShell" hidden>
+        <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+        <header class="topbar">
+            <div class="topbar-inner">
+                <button class="brand" type="button" data-nav="home" aria-label="Kembali ke beranda">
+                    <span class="brand-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M13.2 2.8 5.7 13h5.1l-.5 8.2L18.3 11h-5.1l0-8.2Z" fill="currentColor"/></svg>
+                    </span>
+                    <span class="brand-text">
+                        <strong>Pengaduan Fasilitas</strong>
+                        <small>UNIDA Gontor</small>
+                    </span>
+                </button>
+
+                <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+                    <button type="button" class="nav-link" data-nav="beranda">Beranda</button>
+                    <button type="button" class="nav-link" data-nav="ajukan">Ajukan Laporan</button>
+                    <button type="button" class="nav-link" data-nav="riwayat">Riwayat &amp; Status</button>
+                    <button type="button" class="nav-link" data-nav="kelola">Kelola Laporan</button>
+                    <button type="button" class="nav-link" data-nav="pengguna">Kelola Pengguna</button>
+                    <button type="button" class="nav-link" data-nav="tentang">Tentang</button>
+                </nav>
+
+                <div class="account-box">
+                    <button class="btn btn-secondary btn-small install-app-btn" id="installAppButton" type="button" hidden>Install Aplikasi</button>
+                    <div class="notif-wrap" id="notifWrap">
+                        <button class="icon-button notif-bell" id="notifBellButton" type="button" aria-label="Buka notifikasi" aria-expanded="false" aria-controls="notifDropdown">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                            </svg>
+                            <span class="notif-badge" id="notifBadge" hidden>0</span>
+                        </button>
+                        <div class="notif-dropdown" id="notifDropdown" hidden role="region" aria-label="Daftar notifikasi">
+                            <div class="notif-head">
+                                <strong>Notifikasi</strong>
+                                <button class="btn btn-ghost btn-small" id="markAllReadButton" type="button">Tandai semua dibaca</button>
+                            </div>
+                            <button class="notif-perm-banner" id="enableBrowserNotifButton" type="button" hidden>
+                                Aktifkan notifikasi pop-up browser
+                            </button>
+                            <div class="notif-list" id="notifList"></div>
+                        </div>
+                    </div>
+                    <span class="account-avatar" id="accountAvatar" aria-hidden="true">U</span>
+                    <span class="account-meta">
+                        <strong id="accountName">Pengguna</strong>
+                        <small id="accountRole">Mahasiswa</small>
+                    </span>
+                    <button class="btn btn-ghost btn-small" id="logoutButton" type="button">Keluar</button>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="container" tabindex="-1">
+
+            <!-- ===================== BERANDA (Mahasiswa/Dosen) ===================== -->
+            <section class="page" data-page="beranda" hidden aria-labelledby="welcomeTitle">
+                <div class="hero-card">
+                    <div class="hero-copy">
+                        <p class="eyebrow-light">Portal Pengaduan Fasilitas Kampus</p>
+                        <h1 id="welcomeTitle">Selamat datang, <span id="homeGreeting">Pengguna</span></h1>
+                        <p>Menemukan kendala kelistrikan atau fasilitas di lingkungan kampus? Sampaikan laporan Anda lengkap dengan lokasi ruangan dan foto bukti agar segera ditangani.</p>
+                        <div class="hero-actions">
+                            <button class="btn btn-gold" type="button" data-nav="ajukan">Buat laporan baru <span aria-hidden="true">&rarr;</span></button>
+                            <button class="btn btn-outline-light" type="button" data-nav="riwayat">Lihat riwayat laporan</button>
+                        </div>
+                    </div>
+                    <div class="hero-art" aria-hidden="true">
+                        <div class="hero-bolt">
+                            <svg viewBox="0 0 120 150" fill="none"><path d="M70 5 18 82h35l-8 63 58-84H68l2-56Z" fill="currentColor"/></svg>
+                        </div>
+                        <span class="hero-tag">Cepat &middot; Terdokumentasi &middot; Transparan</span>
+                    </div>
+                </div>
+
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Pantauan</p>
+                        <h2>Ringkasan laporan Anda</h2>
+                    </div>
+                    <span class="live-pill"><span aria-hidden="true"></span> Data terkini</span>
+                </div>
+                <p class="inline-message" id="homeSummaryMessage" role="status" aria-live="polite" hidden></p>
+                <div class="stats-grid">
+                    <article class="stat-card stat-total">
+                        <span class="stat-label">Total laporan</span>
+                        <strong id="homeTotal">&mdash;</strong>
+                        <small>Seluruh laporan Anda</small>
+                    </article>
+                    <article class="stat-card stat-pending">
+                        <span class="stat-label">Menunggu</span>
+                        <strong id="homePending">&mdash;</strong>
+                        <small>Belum ditinjau petugas</small>
+                    </article>
+                    <article class="stat-card stat-progress">
+                        <span class="stat-label">Diproses</span>
+                        <strong id="homeProgress">&mdash;</strong>
+                        <small>Sedang ditindaklanjuti</small>
+                    </article>
+                    <article class="stat-card stat-done">
+                        <span class="stat-label">Selesai</span>
+                        <strong id="homeDone">&mdash;</strong>
+                        <small>Perbaikan telah dilakukan</small>
+                    </article>
+                </div>
+
+                <div class="info-grid">
+                    <article class="info-card">
+                        <h3>Tujuh kategori gangguan</h3>
+                        <p>Lampu ruang kelas mati, kipas angin tidak berfungsi, stop kontak rusak, AC tidak menyala, listrik padam pada gedung tertentu, saklar lampu rusak, dan MCB turun/sering trip.</p>
+                    </article>
+                    <article class="info-card">
+                        <h3>Alur penanganan jelas</h3>
+                        <p>Setiap laporan berstatus <strong>Menunggu</strong>, berubah menjadi <strong>Diproses</strong> saat petugas menindaklanjuti, lalu <strong>Selesai</strong> setelah perbaikan.</p>
+                    </article>
+                    <article class="info-card info-card-warning">
+                        <h3>Utamakan keselamatan</h3>
+                        <p>Jika menemukan kabel terbuka, percikan api, atau asap, jangan disentuh. Segera hubungi petugas keamanan atau fasilitas kampus terdekat.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ===================== AJUKAN LAPORAN (Mahasiswa/Dosen) ===================== -->
+            <section class="page" data-page="ajukan" hidden aria-labelledby="reportTitle">
+                <div class="page-heading">
+                    <p class="eyebrow">Formulir Pengaduan</p>
+                    <h1 id="reportTitle">Ajukan laporan gangguan fasilitas</h1>
+                    <p>Lengkapi jenis gangguan, lokasi, uraian, dan foto bukti (opsional) agar petugas dapat melakukan peninjauan dengan tepat.</p>
+                </div>
+
+                <div class="report-layout">
+                    <form class="card report-form" id="reportForm" novalidate>
+                        <div class="form-field">
+                            <label for="kategori">Jenis gangguan</label>
+                            <select id="kategori" name="kategori" required>
+                                <option value="" selected disabled>Pilih jenis gangguan</option>
+                                <option value="Lampu ruang kelas mati">Lampu ruang kelas mati</option>
+                                <option value="Kipas angin tidak berfungsi">Kipas angin tidak berfungsi</option>
+                                <option value="Stop kontak rusak">Stop kontak rusak</option>
+                                <option value="AC tidak menyala">AC tidak menyala</option>
+                                <option value="Listrik padam pada gedung tertentu">Listrik padam pada gedung tertentu</option>
+                                <option value="Saklar lampu rusak">Saklar lampu rusak</option>
+                                <option value="MCB turun/sering trip">MCB turun/sering trip</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="gedung">Gedung</label>
+                                <input type="text" id="gedung" name="gedung" value="Gedung Utama" readonly>
+                            </div>
+                            <div class="form-field">
+                                <label for="lantai">Lantai</label>
+                                <select id="lantai" name="lantai" required>
+                                    <option value="" selected disabled>Pilih lantai</option>
+                                    <option value="1">Lantai 1</option>
+                                    <option value="2">Lantai 2</option>
+                                    <option value="3">Lantai 3</option>
+                                    <option value="4">Lantai 4</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label for="ruangan">Nomor ruangan</label>
+                                <select id="ruangan" name="ruangan" required disabled>
+                                    <option value="" selected>Pilih lantai terlebih dahulu</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="keterangan">Uraian gangguan</label>
+                            <textarea id="keterangan" name="keterangan" minlength="10" maxlength="2000" rows="5" placeholder="Jelaskan kondisi gangguan dan sejak kapan gangguan terjadi (minimal 10 karakter)." required></textarea>
+                            <span class="field-hint">Minimal 10 karakter, maksimal 2.000 karakter. Contoh: Lampu di ruang 101 mati sejak Senin pagi.</span>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="fotoInput">Foto bukti kerusakan <span class="label-note">(opsional)</span></label>
+                            <input type="file" id="fotoInput" accept="image/jpeg,image/png,image/webp" hidden>
+                            <div class="upload-zone" id="uploadZone" role="button" tabindex="0" aria-controls="fotoInput" aria-label="Pilih foto bukti kerusakan">
+                                <span class="upload-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V5m0 0-4 4m4-4 4 4M5 15v2.5A1.5 1.5 0 0 0 6.5 19h11a1.5 1.5 0 0 0 1.5-1.5V15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </span>
+                                <strong>Pilih foto atau seret ke sini</strong>
+                                <span>JPG, PNG, atau WEBP &middot; maksimal 2 MB</span>
+                            </div>
+                            <div class="upload-preview" id="uploadPreview" hidden>
+                                <img id="previewImage" alt="Pratinjau foto bukti kerusakan">
+                                <div class="upload-preview-info">
+                                    <strong id="previewName">foto.jpg</strong>
+                                    <span id="previewSize">0 KB</span>
+                                    <div class="upload-preview-actions">
+                                        <button class="btn btn-ghost btn-small" type="button" id="changePhotoButton">Ganti foto</button>
+                                        <button class="btn btn-danger-ghost btn-small" type="button" id="removePhotoButton">Hapus foto</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="inline-message" id="formMessage" role="status" aria-live="polite" hidden></p>
+
+                        <div class="tracking-receipt" id="trackingReceipt" hidden>
+                            <div>
+                                <span class="receipt-label">Kode pelacakan laporan Anda</span>
+                                <code id="receiptCode"></code>
+                                <p class="receipt-note">Simpan kode ini untuk memeriksa status kapan saja.</p>
+                            </div>
+                            <div class="receipt-actions">
+                                <button class="btn btn-secondary btn-small" id="copyReceiptCode" type="button">Salin kode</button>
+                                <button class="btn btn-primary btn-small" id="viewReceiptDetail" type="button">Lihat detail laporan</button>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary btn-block" id="reportSubmitButton" type="submit">Kirim pengaduan</button>
+                    </form>
+
+                    <aside class="report-side">
+                        <div class="card side-card">
+                            <h3>Informasi lokasi</h3>
+                            <p>Seluruh laporan pada portal ini mencakup area <strong>Gedung Utama</strong> lantai 1 sampai 4 dengan nomor ruangan:</p>
+                            <ul class="clean-list">
+                                <li><strong>Lantai 1:</strong> 101 &ndash; 135</li>
+                                <li><strong>Lantai 2:</strong> 201 &ndash; 235</li>
+                                <li><strong>Lantai 3:</strong> 301 &ndash; 335</li>
+                                <li><strong>Lantai 4:</strong> 401 &ndash; 435</li>
+                            </ul>
+                        </div>
+                        <div class="card side-card side-card-tip">
+                            <h3>Tips foto bukti</h3>
+                            <p>Ambil foto dari jarak yang cukup jelas, pastikan objek kerusakan terlihat, dan hindari memotret data pribadi orang lain.</p>
+                        </div>
+                        <div class="card side-card">
+                            <h3>Setelah dikirim</h3>
+                            <ol class="step-list">
+                                <li><strong>Menunggu</strong> &mdash; laporan masuk ke antrean petugas.</li>
+                                <li><strong>Diproses</strong> &mdash; petugas meninjau dan menindaklanjuti.</li>
+                                <li><strong>Selesai</strong> &mdash; gangguan telah ditangani.</li>
+                            </ol>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- ===================== RIWAYAT & STATUS (Mahasiswa/Dosen) ===================== -->
+            <section class="page" data-page="riwayat" hidden aria-labelledby="historyTitle">
+                <div class="page-heading">
+                    <p class="eyebrow">Riwayat Pengaduan</p>
+                    <h1 id="historyTitle">Riwayat &amp; detail status pengaduan</h1>
+                    <p>Pantau seluruh laporan yang pernah Anda kirim atau periksa status menggunakan kode pelacakan.</p>
+                </div>
+
+                <div class="card tracking-card">
+                    <div>
+                        <h2>Periksa status dengan kode pelacakan</h2>
+                        <p>Masukkan kode pelacakan (format UUID) yang Anda terima setelah mengirim laporan.</p>
+                    </div>
+                    <form class="tracking-form" id="trackingForm" novalidate>
+                        <label class="sr-only" for="trackingCode">Kode pelacakan</label>
+                        <input type="text" id="trackingCode" name="trackingCode" autocomplete="off" placeholder="contoh: 8f14e45f-ceea-467a-9c1c-1a2b3c4d5e6f" spellcheck="false">
+                        <button class="btn btn-primary" type="submit">Periksa status</button>
+                    </form>
+                    <p class="inline-message" id="trackingMessage" role="status" aria-live="polite" hidden></p>
+                    <div class="tracking-result" id="trackingResult" hidden></div>
+                </div>
+
+                <div class="section-head section-head-spaced">
+                    <div>
+                        <p class="eyebrow">Daftar laporan</p>
+                        <h2>Laporan yang pernah Anda kirim <span class="count-pill" id="historyCount">0</span></h2>
+                    </div>
+                    <div class="toolbar">
+                        <label class="sr-only" for="historyFilter">Filter status</label>
+                        <select id="historyFilter">
+                            <option value="">Semua status</option>
+                            <option value="Menunggu">Menunggu</option>
+                            <option value="Diproses">Diproses</option>
+                            <option value="Selesai">Selesai</option>
+                        </select>
+                        <button class="btn btn-secondary btn-small" id="refreshHistoryButton" type="button">Muat ulang</button>
+                    </div>
+                </div>
+                <p class="inline-message" id="historyMessage" role="status" aria-live="polite" hidden></p>
+                <div class="history-list" id="historyList"></div>
+            </section>
+
+            <!-- ===================== KELOLA LAPORAN (Admin & Petugas) ===================== -->
+            <section class="page" data-page="kelola" hidden aria-labelledby="manageTitle">
+                <div class="page-heading page-heading-row">
+                    <div>
+                        <p class="eyebrow">Ruang Kerja Admin &amp; Petugas</p>
+                        <h1 id="manageTitle">Panel tindak lanjut laporan</h1>
+                        <p>Tinjau seluruh laporan fasilitas, periksa bukti foto, lalu perbarui status penanganannya.</p>
+                    </div>
+                    <div class="heading-actions">
+                        <button class="btn btn-secondary" id="clearDoneReportsButton" type="button" hidden>Bersihkan yang Selesai</button>
+                        <button class="btn btn-secondary" id="refreshReportsButton" type="button">Muat ulang</button>
+                    </div>
+                </div>
+
+                <p class="inline-message" id="staffSummaryMessage" role="status" aria-live="polite" hidden></p>
+                <div class="stats-grid">
+                    <article class="stat-card stat-total">
+                        <span class="stat-label">Total laporan</span>
+                        <strong id="staffTotal">&mdash;</strong>
+                        <small>Semua laporan masuk</small>
+                    </article>
+                    <article class="stat-card stat-pending">
+                        <span class="stat-label">Menunggu</span>
+                        <strong id="staffPending">&mdash;</strong>
+                        <small>Perlu ditinjau</small>
+                    </article>
+                    <article class="stat-card stat-progress">
+                        <span class="stat-label">Diproses</span>
+                        <strong id="staffProgress">&mdash;</strong>
+                        <small>Sedang ditangani</small>
+                    </article>
+                    <article class="stat-card stat-done">
+                        <span class="stat-label">Selesai</span>
+                        <strong id="staffDone">&mdash;</strong>
+                        <small>Sudah diperbaiki</small>
+                    </article>
+                </div>
+
+                <div class="card table-card">
+                    <div class="toolbar toolbar-filters">
+                        <div class="search-box">
+                            <label class="sr-only" for="staffSearch">Cari laporan</label>
+                            <input type="search" id="staffSearch" placeholder="Cari pelapor, kategori, ruangan, atau kode...">
+                        </div>
+                        <div class="filter-group">
+                            <label class="sr-only" for="staffStatusFilter">Filter status</label>
+                            <select id="staffStatusFilter">
+                                <option value="">Semua status</option>
+                                <option value="Menunggu">Menunggu</option>
+                                <option value="Diproses">Diproses</option>
+                                <option value="Selesai">Selesai</option>
+                            </select>
+                            <label class="sr-only" for="staffCategoryFilter">Filter kategori</label>
+                            <select id="staffCategoryFilter">
+                                <option value="">Semua kategori</option>
+                                <option value="Lampu ruang kelas mati">Lampu ruang kelas mati</option>
+                                <option value="Kipas angin tidak berfungsi">Kipas angin tidak berfungsi</option>
+                                <option value="Stop kontak rusak">Stop kontak rusak</option>
+                                <option value="AC tidak menyala">AC tidak menyala</option>
+                                <option value="Listrik padam pada gedung tertentu">Listrik padam pada gedung tertentu</option>
+                                <option value="Saklar lampu rusak">Saklar lampu rusak</option>
+                                <option value="MCB turun/sering trip">MCB turun/sering trip</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <p class="inline-message" id="managementMessage" role="status" aria-live="polite" hidden></p>
+
+                    <div class="table-wrap">
+                        <table class="data-table responsive-table">
+                            <thead>
+                                <tr>
+                                    <th>Pelapor</th>
+                                    <th>Gangguan &amp; Lokasi</th>
+                                    <th>Uraian</th>
+                                    <th>Bukti</th>
+                                    <th>Status</th>
+                                    <th>Waktu Laporan</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== KELOLA PENGGUNA (Admin) ===================== -->
+            <section class="page" data-page="pengguna" hidden aria-labelledby="usersTitle">
+                <div class="page-heading page-heading-row">
+                    <div>
+                        <p class="eyebrow">Administrasi Akun</p>
+                        <h1 id="usersTitle">Kelola peran pengguna</h1>
+                        <p>Mahasiswa dan dosen dapat mendaftar sendiri. Tetapkan peran Admin &amp; Petugas melalui panel ini.</p>
+                    </div>
+                    <button class="btn btn-secondary" id="refreshUsersButton" type="button">Muat ulang</button>
+                </div>
+
+                <div class="card table-card">
+                    <div class="toolbar toolbar-filters">
+                        <div class="search-box">
+                            <label class="sr-only" for="userSearch">Cari pengguna</label>
+                            <input type="search" id="userSearch" placeholder="Cari nama atau email pengguna...">
+                        </div>
+                    </div>
+                    <p class="inline-message" id="usersMessage" role="status" aria-live="polite" hidden></p>
+                    <div class="table-wrap">
+                        <table class="data-table responsive-table">
+                            <thead>
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>Email</th>
+                                    <th>Peran</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== TENTANG (Semua Peran) ===================== -->
+            <section class="page" data-page="tentang" hidden aria-labelledby="aboutTitle">
+                <div class="page-heading">
+                    <p class="eyebrow">Tentang Aplikasi</p>
+                    <h1 id="aboutTitle">Pengaduan Gangguan Listrik &amp; Fasilitas Kampus</h1>
+                    <p>Informasi singkat mengenai latar belakang, tujuan, alur pelaporan, dan panduan kategori gangguan pada portal UNIDA Gontor.</p>
+                </div>
+                <div id="aboutPageContent"></div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <div>
+                    <strong>Portal Pengaduan Gangguan Listrik dan Fasilitas Kampus</strong>
+                    <p>Universitas Darussalam Gontor &middot; Pusat Layanan Fasilitas Kampus</p>
+                </div>
+                <p class="footer-note">Gunakan akun terdaftar untuk mengirim laporan. Simpan kode pelacakan secara pribadi.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ================================================================
+         DIALOG DETAIL LAPORAN
+         ================================================================ -->
+    <dialog class="modal" id="detailDialog" aria-labelledby="detailTitle">
+        <div class="modal-card">
+            <header class="modal-head">
+                <div>
+                    <p class="eyebrow">Detail Pengaduan</p>
+                    <h2 id="detailTitle">Detail laporan</h2>
+                </div>
+                <button class="icon-button" id="detailClose" type="button" aria-label="Tutup detail laporan">&times;</button>
+            </header>
+            <div class="modal-body" id="detailBody"></div>
+        </div>
+    </dialog>
+
+    <!-- ================================================================
+         DIALOG TENTANG (tautan cepat dari halaman login)
+         ================================================================ -->
+    <dialog class="modal" id="aboutDialog" aria-labelledby="aboutDialogTitle">
+        <div class="modal-card">
+            <header class="modal-head">
+                <div>
+                    <p class="eyebrow">Tentang Aplikasi</p>
+                    <h2 id="aboutDialogTitle">Pengaduan Fasilitas UNIDA Gontor</h2>
+                </div>
+                <button class="icon-button" id="aboutClose" type="button" aria-label="Tutup informasi tentang aplikasi">&times;</button>
+            </header>
+            <div class="modal-body" id="aboutDialogBody"></div>
+        </div>
+    </dialog>
+
+    <!-- ================================================================
+         DIALOG KONFIRMASI AKSI (Hapus Pengguna / Hapus Laporan)
+         ================================================================ -->
+    <dialog class="modal modal-confirm" id="confirmDialog" aria-labelledby="confirmTitle">
+        <div class="modal-card modal-card-sm">
+            <header class="modal-head">
+                <div>
+                    <p class="eyebrow" id="confirmEyebrow">Konfirmasi</p>
+                    <h2 id="confirmTitle">Apakah Anda yakin?</h2>
+                </div>
+                <button class="icon-button" id="confirmClose" type="button" aria-label="Tutup dialog konfirmasi">&times;</button>
+            </header>
+            <div class="modal-body">
+                <p class="confirm-message" id="confirmMessage"></p>
+                <div class="confirm-actions">
+                    <button class="btn btn-secondary" id="confirmCancelButton" type="button">Batal</button>
+                    <button class="btn btn-danger" id="confirmOkButton" type="button">Ya, Hapus</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ================================================================
+         KONTEN TENTANG (dipakai halaman Tentang & dialog login)
+         ================================================================ -->
+    <template id="aboutTemplate">
+        <div class="about-grid">
+            <article class="about-card">
+                <p class="eyebrow">Latar Belakang</p>
+                <h2>Portal pengaduan fasilitas kampus</h2>
+                <p>Gangguan listrik dan fasilitas ruang kuliah seperti lampu mati, AC tidak menyala, atau stop kontak rusak dapat menghambat kegiatan belajar. Portal ini menjadi kanal resmi bagi mahasiswa dan dosen UNIDA Gontor untuk melaporkannya secara cepat dan terdokumentasi.</p>
+                <p class="about-subhead">Tujuan aplikasi:</p>
+                <ul class="check-list">
+                    <li>Mempermudah pelaporan gangguan listrik dan fasilitas kampus.</li>
+                    <li>Menyediakan bukti foto serta lokasi ruangan yang jelas.</li>
+                    <li>Membantu petugas menindaklanjuti laporan secara terarah.</li>
+                    <li>Memberi transparansi status: Menunggu, Diproses, Selesai.</li>
+                </ul>
+            </article>
+
+            <article class="about-card">
+                <p class="eyebrow">Alur Pelaporan</p>
+                <h2>Menunggu &rarr; Diproses &rarr; Selesai</h2>
+                <ol class="about-stepper">
+                    <li class="stepper-item stepper-pending">
+                        <span class="stepper-badge" aria-hidden="true">1</span>
+                        <div class="stepper-content">
+                            <strong>Menunggu</strong>
+                            <p>Laporan tersimpan dan menunggu tinjauan petugas.</p>
+                        </div>
+                    </li>
+                    <li class="stepper-item stepper-progress">
+                        <span class="stepper-badge" aria-hidden="true">2</span>
+                        <div class="stepper-content">
+                            <strong>Diproses</strong>
+                            <p>Petugas meninjau lokasi, foto bukti, dan menindaklanjuti.</p>
+                        </div>
+                    </li>
+                    <li class="stepper-item stepper-done">
+                        <span class="stepper-badge" aria-hidden="true">3</span>
+                        <div class="stepper-content">
+                            <strong>Selesai</strong>
+                            <p>Gangguan telah ditangani dan fasilitas kembali berfungsi.</p>
+                        </div>
+                    </li>
+                </ol>
+                <p class="muted about-stepper-note">Pantau status melalui menu Riwayat &amp; Status atau kode pelacakan.</p>
+            </article>
+
+            <article class="about-card about-card-wide">
+                <p class="eyebrow">Panduan Kategori</p>
+                <h2>Tujuh jenis gangguan yang dapat dilaporkan</h2>
+                <div class="category-grid category-grid-3">
+                    <div class="category-item">
+                        <span class="category-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.3h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2Z"/></svg>
+                        </span>
+                        <div class="category-body">
+                            <strong>Lampu ruang kelas mati</strong>
+                            <span>Lampu tidak menyala atau mati total di ruang kelas.</span>
+                        </div>
+                    </div>
+                    <div class="category-item">
+                        <span class="category-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z"/><circle cx="12" cy="12" r="1.5"/></svg>
+                        </span>
+                        <div class="category-body">
+                            <strong>Kipas angin tidak berfungsi</strong>
+                            <span>Kipas tidak berputar, berhenti mendadak, atau berbunyi tidak wajar.</span>
+                        </div>
+                    </div>
+                    <div class="category-item">
+                        <span class="category-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><path d="M12 7v2"/><path d="M12 15v2"/></svg>
+                        </span>
+                        <div class="category-body">
+                            <strong>Stop kontak rusak</strong>
+                            <span>Stop kontak longgar, pecah, terbakar, atau tidak mengalirkan listrik.</span>
+                        </div>
+                    </div>
+                    <div class="category-item">
+                        <span class="category-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="8" rx="2"/><path d="M7 9h4"/><path d="M17 9h.01"/><path d="M8 16c0 1.5-1 2-1 3"/><path d="M12 16c0 1.5-1 2-1 3"/><path d="M16 16c0 1.5-1 2-1 3"/></svg>
+                        </span>
+                        <div class="category-body">
+                            <strong>AC tidak menyala</strong>
+                            <span>AC tidak mau menyala, mati sendiri, atau tidak mendinginkan ruangan.</span>
+                        </div>
+                    </div>
+                    <div class="category-item">
+                        <span class="category-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+                        </span>
+                        <div class="category-body">
+                            <strong>Listrik padam pada gedung tertentu</strong>
+                            <span>Aliran listrik padam di sebagian atau seluruh area gedung.</span>
+                        </div>
+                    </div>
+                    <div class="category-item">
+                        <span class="category-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><rect x="9" y="8" width="6" height="8" rx="1"/><path d="M9 12h6"/></svg>
+                        </span>
+                        <div class="category-body">
+                            <strong>Saklar lampu rusak</strong>
+                            <span>Saklar macet, patah, atau tidak merespons saat ditekan.</span>
+                        </div>
+                    </div>
+                    <div class="category-item category-item-last">
+                        <span class="category-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8"/><path d="M9 11v6"/><path d="M15 11v6"/><path d="M8 14h2"/><path d="M14 14h2"/></svg>
+                        </span>
+                        <div class="category-body">
+                            <strong>MCB turun/sering trip</strong>
+                            <span>MCB turun berulang kali sehingga listrik sering terputus.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-callouts">
+                    <div class="about-callout about-callout-warning">
+                        <span class="callout-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                        </span>
+                        <div>
+                            <strong>Keselamatan</strong>
+                            <p>Jangan menyentuh kabel terbuka atau bagian yang berasap/berpercikan api. Segera hubungi petugas keamanan atau fasilitas kampus terdekat.</p>
+                        </div>
+                    </div>
+                    <div class="about-callout about-callout-location">
+                        <span class="callout-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
+                        </span>
+                        <div>
+                            <strong>Cakupan lokasi &mdash; Gedung Utama</strong>
+                            <div class="floor-badges">
+                                <span class="floor-badge">Lantai 1: 101&ndash;135</span>
+                                <span class="floor-badge">Lantai 2: 201&ndash;235</span>
+                                <span class="floor-badge">Lantai 3: 301&ndash;335</span>
+                                <span class="floor-badge">Lantai 4: 401&ndash;435</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="about-card about-card-wide about-dev">
+                <div>
+                    <p class="eyebrow">Pengembang</p>
+                    <h2>Akhmad Amin Aziza - A1</h2>
+                    <p>Aplikasi Pengaduan Gangguan Listrik dan Fasilitas Kampus Berbasis Web &middot; Universitas Darussalam Gontor.</p>
+                </div>
+                <span class="dev-badge" aria-hidden="true">A1</span>
+            </article>
+        </div>
+    </template>
+
+    <!-- Toast notifikasi real-time -->
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Supabase JS SDK via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+    <script src="./config.js?v=7"></script>
+    <script src="./app.js?v=7"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./sw.js").catch((err) => {
+                    console.warn("Registrasi Service Worker gagal:", err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>

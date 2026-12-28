@@ -1,0 +1,6 @@
+# Jangan upload konfigurasi lokal & file OS/editor ke GitHub
+config.js
+.DS_Store
+Thumbs.db
+.vscode/
+.vercel/
