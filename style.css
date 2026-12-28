@@ -922,7 +922,12 @@ textarea { min-height: 112px; resize: vertical; }
         font-size: 0.74rem;
     }
     .notif-dropdown {
-        right: -52px;
+        position: fixed;
+        top: 66px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-height: calc(100dvh - 88px);
     }
 }
 
