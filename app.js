@@ -402,8 +402,19 @@
         const code = String(error.code || error.error_code || "").toLowerCase();
         const message = raw.toLowerCase();
 
+        if (
+            ["otp_expired", "access_denied"].includes(code)
+            || message.includes("invalid or has expired")
+            || message.includes("link is invalid")
+            || message.includes("has expired")
+        ) {
+            return "Tautan reset kata sandi tidak valid atau sudah kedaluwarsa. Silakan minta tautan baru melalui menu Lupa kata sandi.";
+        }
         if (code === "invalid_credentials" || message.includes("invalid login credentials")) {
             return "Email atau kata sandi salah. Periksa kembali lalu coba lagi.";
+        }
+        if (message.includes("redirect") && (message.includes("not allowed") || message.includes("invalid"))) {
+            return "Alamat tujuan reset kata sandi belum diizinkan. Tambahkan domain aplikasi ke Redirect URLs di Supabase Auth.";
         }
         if (code === "email_not_confirmed" || message.includes("email not confirmed")) {
             return "Email Anda belum dikonfirmasi. Buka tautan konfirmasi di inbox Gmail, lalu masuk kembali.";
@@ -430,6 +441,27 @@
             return "Format email tidak valid. Periksa kembali alamat email Anda.";
         }
         return errorText(error, "Proses autentikasi gagal. Silakan coba lagi.");
+    }
+
+    // Membaca error yang dikembalikan Supabase pada URL redirect (hash/query),
+    // misalnya tautan reset password yang sudah kedaluwarsa.
+    function authRedirectError() {
+        const sources = [
+            window.location.search.replace(/^\?/, ""),
+            window.location.hash.replace(/^#/, "")
+        ];
+        for (const source of sources) {
+            if (!source) {
+                continue;
+            }
+            const params = new URLSearchParams(source);
+            const code = params.get("error_code") || params.get("error") || "";
+            const description = params.get("error_description") || "";
+            if (code || description) {
+                return { code, message: description };
+            }
+        }
+        return null;
     }
 
     // =====================================================================
@@ -511,7 +543,7 @@
             forgotForm.reset();
             showMessage(
                 authMessage,
-                "Tautan reset kata sandi telah dikirim ke " + email + ". Periksa inbox atau folder Spam Anda.",
+                "Jika alamat tersebut terdaftar, tautan reset kata sandi sudah dikirim ke " + email + ". Periksa inbox atau folder Spam Anda.",
                 "success"
             );
         } catch (error) {
@@ -552,7 +584,14 @@
             }
             isPasswordRecovery = false;
             resetPasswordForm.reset();
-            await db.auth.signOut().catch(() => {});
+            manualSignOut = true;
+            try {
+                await db.auth.signOut();
+            } catch (error) {
+                // Sesi tetap dibersihkan di sisi aplikasi meskipun signOut gagal.
+            } finally {
+                manualSignOut = false;
+            }
             showSignedOut("Kata sandi berhasil diperbarui. Silakan masuk dengan kata sandi baru Anda.", "success");
         } catch (error) {
             console.error("Gagal memperbarui kata sandi:", error);
@@ -608,10 +647,18 @@
         usersList = [];
         resetSummary("home");
         resetSummary("staff");
+        if (clearDoneReportsButton) {
+            clearDoneReportsButton.hidden = true;
+            clearDoneReportsButton.disabled = true;
+        }
         if (detailDialog.open) {
             detailDialog.close();
         }
         detailBody.replaceChildren();
+        if (confirmDialog && confirmDialog.open) {
+            confirmDialog.close();
+        }
+        pendingConfirmAction = null;
     }
 
     function showSignedOut(message, type) {
@@ -1722,10 +1769,14 @@
         const actionCell = document.createElement("td");
         actionCell.dataset.label = "Aksi";
         const actions = el("div", "row-actions");
+        const initialRole = roleSelect.value;
         const saveButton = el("button", "btn btn-primary btn-small", isSelf ? "Akun Anda" : "Simpan peran");
         saveButton.type = "button";
-        saveButton.disabled = isSelf;
+        saveButton.disabled = isSelf || roleSelect.value === initialRole;
         if (!isSelf) {
+            roleSelect.addEventListener("change", () => {
+                saveButton.disabled = roleSelect.value === initialRole;
+            });
             saveButton.addEventListener("click", () => updateUserRole(user.id, roleSelect.value, saveButton));
         }
         actions.appendChild(saveButton);
@@ -2205,7 +2256,9 @@
         try {
             const raw = localStorage.getItem(key);
             const parsed = raw ? JSON.parse(raw) : [];
-            notifications = Array.isArray(parsed) ? parsed.slice(0, 25) : [];
+            notifications = Array.isArray(parsed)
+                ? parsed.filter((item) => item && typeof item === "object").slice(0, 25)
+                : [];
         } catch (error) {
             notifications = [];
         }
@@ -2411,6 +2464,31 @@
             .subscribe();
     }
 
+    // Pada layar kecil, topbar bisa terdiri dari beberapa baris (brand, aksi akun, navigasi).
+    // Dropdown notifikasi diposisikan di bawah topbar agar tidak menutupi tombol akun/navigasi.
+    function positionNotifDropdown() {
+        if (!notifDropdown || notifDropdown.hidden) {
+            return;
+        }
+        if (window.matchMedia("(max-width: 640px)").matches) {
+            const topbar = document.querySelector(".topbar");
+            const top = Math.round((topbar ? topbar.getBoundingClientRect().bottom : 66) + 8);
+            notifDropdown.style.top = top + "px";
+            notifDropdown.style.maxHeight = Math.max(200, window.innerHeight - top - 12) + "px";
+        } else {
+            notifDropdown.style.top = "";
+            notifDropdown.style.maxHeight = "";
+        }
+    }
+
+    function closeNotifDropdown() {
+        if (!notifDropdown || notifDropdown.hidden) {
+            return;
+        }
+        notifDropdown.hidden = true;
+        notifBellButton.setAttribute("aria-expanded", "false");
+    }
+
     function bindNotificationEvents() {
         if (!notifBellButton || !notifDropdown) {
             return;
@@ -2420,14 +2498,23 @@
             const isOpen = !notifDropdown.hidden;
             notifDropdown.hidden = isOpen;
             notifBellButton.setAttribute("aria-expanded", String(!isOpen));
+            if (!isOpen) {
+                positionNotifDropdown();
+            }
             updateBrowserNotifButton();
         });
         document.addEventListener("click", (event) => {
             if (!notifDropdown.hidden && notifWrap && !notifWrap.contains(event.target)) {
-                notifDropdown.hidden = true;
-                notifBellButton.setAttribute("aria-expanded", "false");
+                closeNotifDropdown();
             }
         });
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && !notifDropdown.hidden) {
+                closeNotifDropdown();
+                notifBellButton.focus();
+            }
+        });
+        window.addEventListener("resize", positionNotifDropdown);
         if (markAllReadButton) {
             markAllReadButton.addEventListener("click", markAllNotificationsRead);
         }
@@ -2483,6 +2570,10 @@
         bindAboutEvents();
         bindPwaEvents();
 
+        // Simpan error redirect (mis. tautan reset kedaluwarsa) sebelum klien
+        // Supabase membersihkan URL.
+        const redirectError = authRedirectError();
+
         if (!window.supabase || typeof window.supabase.createClient !== "function") {
             disableAuthForms(true);
             showAuthMode("login");
@@ -2512,7 +2603,7 @@
         bindAppEvents();
         resetRoomSelect();
 
-        const recoveryHash = window.location.hash.includes("type=recovery");
+        const recoveryHash = !redirectError && window.location.hash.includes("type=recovery");
         if (recoveryHash) {
             isPasswordRecovery = true;
         }
@@ -2536,7 +2627,12 @@
             if (error) {
                 throw error;
             }
-            if (isPasswordRecovery && data.session) {
+            if (redirectError) {
+                await db.auth.signOut().catch(() => {});
+                history.replaceState(null, "", window.location.pathname);
+                isPasswordRecovery = false;
+                showSignedOut(authErrorText(redirectError), "error");
+            } else if (isPasswordRecovery && data.session) {
                 appShell.hidden = true;
                 authPanel.hidden = false;
                 showAuthMode("reset");
